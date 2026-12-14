@@ -1345,7 +1345,7 @@
           <span class="tg-txt"><strong>Solo preventa</strong><small>Aparta antes de que llegue</small></span>
           <span class="switch"><input type="checkbox" id="tgPreventa"><i></i></span>
         </label>
-        <label class="tg">
+        <label class="tg" id="tgAgotadosWrap">
           <span class="tg-txt"><strong>Mostrar agotados</strong><small>Incluye los que no hay en stock</small></span>
           <span class="switch"><input type="checkbox" id="tgAgotados"><i></i></span>
         </label>
@@ -1948,6 +1948,7 @@ function renderSidebar(total) {
   document.getElementById('tgNuevos').checked   = state.soloNuevos;
   document.getElementById('tgPreventa').checked = state.soloPreventa;
   document.getElementById('tgAgotados').checked = state.showAgotados;
+  document.getElementById('tgAgotadosWrap').hidden = !allProducts.some(p => p.agotado);   // sin agotados en el JSON → no se muestra
 
   // Categorías o subcategorías con conteo
   const base = allProducts.filter(p => pasaFiltros(p, { cat: true }));
@@ -3188,6 +3189,7 @@ async function init() {
 
     const prefs = leerPrefs();
     if (prefs && typeof prefs.agotados === 'boolean') state.showAgotados = prefs.agotados;
+    if (!allProducts.some(p => p.agotado)) state.showAgotados = true;   // sin agotados: nunca se muestra el chip "Sin agotados"
     aplicarModo();
     abrirHashInicial();
   } catch (err) {
